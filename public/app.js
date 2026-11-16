@@ -3,6 +3,8 @@ let page = 1, plan = JSON.parse(localStorage.getItem('scopedesk-plan') || '[]'),
 
 async function loadStats() {
   const s = await (await fetch('/api/stats')).json();
+  const years = Object.keys(s.byYear || {}).map(Number).sort((a, b) => b - a);
+  $('#year').innerHTML = '<option value="">Any year</option>' + years.map(y => `<option>${y}</option>`).join('');
   $('#stats').innerHTML = [
     [s.total.toLocaleString(), 'modules indexed'], [s.distinctCves.toLocaleString(), 'distinct CVEs'],
     [s.withCheck.toLocaleString(), 'with safe check()'], [s.byType.exploit.toLocaleString(), 'exploits'],
@@ -12,16 +14,16 @@ async function loadStats() {
 
 async function search() {
   const p = new URLSearchParams({ q: $('#q').value, type: $('#type').value, service: $('#service').value,
+    platform: $('#platform').value, year: $('#year').value,
     minRank: $('#minRank').value, check: $('#checkOnly').checked ? '1' : '', sort: $('#sort').value, page, limit: 25 });
   const d = await (await fetch('/api/modules?' + p)).json();
   $('#resultCount').textContent = `${d.total.toLocaleString()} modules match`;
   $('#pageInfo').textContent = `Page ${d.page} of ${Math.max(1, Math.ceil(d.total / d.limit))}`;
   $('#results').innerHTML = d.results.map(m => `<div class="card">
-    <h3><code data-detail="${m.id}">${m.fullname}</code></h3>
-    <div>${m.name}</div>
-    <div class="meta"><span>${m.type}</span><span>rank ${m.rankName}</span>${m.disclosureDate ? `<span>disclosed ${m.disclosureDate}</span>` : ''}${m.rport ? `<span>port ${m.rport}</span>` : ''}${m.platform ? `<span>${m.platform}</span>` : ''}</div>
-    <div>${m.cves.slice(0, 4).map(c => `<span class="pill cve">CVE-${c}</span>`).join('')}${m.check ? '<span class="pill check">check()</span>' : ''}${m.services.map(s => `<span class="pill">${s}</span>`).join('')}</div>
-    <p class="desc">${m.description}…</p>
+    <h3><code data-detail="${m.id}" title="${m.fullname}">${m.fullname}</code></h3>
+    <div class="mname">${m.name}</div>
+    <div class="pills"><span class="pill">${m.type}</span><span class="pill">rank ${m.rankName}</span>${m.disclosureDate ? `<span class="pill">${m.disclosureDate}</span>` : ''}${m.rport ? `<span class="pill">port ${m.rport}</span>` : ''}${m.platform ? m.platform.split(',').slice(0, 3).map(p => `<span class="pill">${p.trim()}</span>`).join('') : ''}${m.cves.slice(0, 4).map(c => `<span class="pill cve">CVE-${c}</span>`).join('')}${m.check ? '<span class="pill check">check()</span>' : ''}${m.services.slice(0, 3).map(s => `<span class="pill">${s}</span>`).join('')}</div>
+    <p class="desc">${m.description}</p>
     <div class="rowbtns"><button data-detail="${m.id}">Details</button><button data-add="${m.id}" data-name="${m.fullname}">+ Plan</button></div>
   </div>`).join('') || '<p class="muted">No matches — try a broader search.</p>';
 }
@@ -35,10 +37,10 @@ function renderPlan() {
 async function detail(id) {
   const m = await (await fetch('/api/modules/' + id)).json();
   $('#drawerBody').innerHTML = `<h2>${m.name}</h2><p><code>${m.fullname}</code></p>
-    <p class="meta">${m.type} · rank ${m.rankName} (${m.rank})${m.disclosureDate ? ' · disclosed ' + m.disclosureDate : ''}${m.rport ? ' · port ' + m.rport : ''}</p>
+    <div class="pills"><span class="pill">${m.type}</span><span class="pill">rank ${m.rankName}</span>${m.disclosureDate ? `<span class="pill">${m.disclosureDate}</span>` : ''}${m.rport ? `<span class="pill">port ${m.rport}</span>` : ''}${m.check ? '<span class="pill check">check()</span>' : ''}</div>
     <p>${m.description}</p>
     ${m.cves.length ? `<p>${m.cves.map(c => `<span class="pill cve">CVE-${c}</span>`).join(' ')}</p>` : ''}
-    <p class="meta">Authors: ${m.authors.join(', ') || '—'}<br>Platform: ${m.platform || '—'} · Arch: ${m.arch || '—'} · check(): ${m.check ? 'yes' : 'no'}<br>Stability: ${m.stability.join(', ') || '—'} · Side effects: ${m.sideEffects.join(', ') || '—'}</p>
+    <dl class="spec"><dt>Authors</dt><dd>${m.authors.join(', ') || '—'}</dd><dt>Platform</dt><dd>${m.platform || '—'}</dd><dt>Arch</dt><dd>${m.arch || '—'}</dd><dt>Stability</dt><dd>${m.stability.join(', ') || '—'}</dd><dt>Side effects</dt><dd>${m.sideEffects.join(', ') || '—'}</dd></dl>
     <p>References: ${m.references.map(r => r.startsWith('URL-') ? `<a href="${r.slice(4)}" target="_blank" rel="noopener">link</a>` : r).join(' · ')}</p>
     <p><a href="${m.sourceUrl}" target="_blank" rel="noopener">Module source on GitHub ↗</a></p>
     <button data-add="${m.id}" data-name="${m.fullname}">+ Add to engagement plan</button>`;

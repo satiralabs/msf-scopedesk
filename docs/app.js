@@ -18,9 +18,12 @@ function stats() {
 
 function search() {
   const q = $('#q').value.toLowerCase(), type = $('#type').value, service = $('#service').value.toLowerCase();
+  const platform = $('#platform').value.toLowerCase(), year = $('#year').value ? Number($('#year').value) : null;
   const minRank = $('#minRank').value ? Number($('#minRank').value) : null, checkOnly = $('#checkOnly').checked, sort = $('#sort').value;
   let out = MODULES.filter(m => {
     if (type && m.type !== type) return false;
+    if (platform && !m.platform.toLowerCase().includes(platform)) return false;
+    if (year !== null && m.year !== year) return false;
     if (checkOnly && !m.check) return false;
     if (minRank !== null && m.rank < minRank) return false;
     if (service && !m.services.some(s => s.toLowerCase().includes(service))) return false;
@@ -34,10 +37,9 @@ function search() {
   $('#pageInfo').textContent = `Page ${page} of ${Math.max(1, Math.ceil(total / limit))}`;
   out = out.slice((page - 1) * limit, page * limit);
   $('#results').innerHTML = out.map(m => `<div class="card">
-    <h3><code data-detail="${m.id}">${esc(m.fullname)}</code></h3><div>${esc(m.name)}</div>
-    <div class="meta"><span>${m.type}</span><span>rank ${m.rankName}</span>${m.disclosureDate ? `<span>disclosed ${m.disclosureDate}</span>` : ''}${m.rport ? `<span>port ${m.rport}</span>` : ''}${m.platform ? `<span>${esc(m.platform)}</span>` : ''}</div>
-    <div>${m.cves.slice(0, 4).map(c => `<span class="pill cve">CVE-${c}</span>`).join('')}${m.check ? '<span class="pill check">check()</span>' : ''}${m.services.map(s => `<span class="pill">${esc(s)}</span>`).join('')}</div>
-    <p class="desc">${esc(m.description.slice(0, 240))}…</p>
+    <h3><code data-detail="${m.id}" title="${esc(m.fullname)}">${esc(m.fullname)}</code></h3><div class="mname">${esc(m.name)}</div>
+    <div class="pills"><span class="pill">${m.type}</span><span class="pill">rank ${m.rankName}</span>${m.disclosureDate ? `<span class="pill">${m.disclosureDate}</span>` : ''}${m.rport ? `<span class="pill">port ${m.rport}</span>` : ''}${m.platform ? m.platform.split(',').slice(0, 3).map(p => `<span class="pill">${esc(p.trim())}</span>`).join('') : ''}${m.cves.slice(0, 4).map(c => `<span class="pill cve">CVE-${c}</span>`).join('')}${m.check ? '<span class="pill check">check()</span>' : ''}${m.services.slice(0, 3).map(s => `<span class="pill">${esc(s)}</span>`).join('')}</div>
+    <p class="desc">${esc(m.description.slice(0, 240))}</p>
     <div class="rowbtns"><button data-detail="${m.id}">Details</button><button data-add="${m.id}" data-name="${esc(m.fullname)}">+ Plan</button></div>
   </div>`).join('') || '<p class="muted">No matches — try a broader search.</p>';
 }
@@ -51,10 +53,10 @@ function renderPlan() {
 function detail(id) {
   const m = MODULES.find(x => x.id === Number(id)); if (!m) return;
   $('#drawerBody').innerHTML = `<h2>${esc(m.name)}</h2><p><code>${esc(m.fullname)}</code></p>
-    <p class="meta">${m.type} · rank ${m.rankName} (${m.rank})${m.disclosureDate ? ' · disclosed ' + m.disclosureDate : ''}${m.rport ? ' · port ' + m.rport : ''}</p>
+    <div class="pills"><span class="pill">${m.type}</span><span class="pill">rank ${m.rankName}</span>${m.disclosureDate ? `<span class="pill">${m.disclosureDate}</span>` : ''}${m.rport ? `<span class="pill">port ${m.rport}</span>` : ''}${m.check ? '<span class="pill check">check()</span>' : ''}</div>
     <p>${esc(m.description)}</p>
     ${m.cves.length ? `<p>${m.cves.map(c => `<span class="pill cve">CVE-${c}</span>`).join(' ')}</p>` : ''}
-    <p class="meta">Authors: ${esc(m.authors.join(', ') || '—')}<br>Platform: ${esc(m.platform || '—')} · Arch: ${esc(m.arch || '—')} · check(): ${m.check ? 'yes' : 'no'}<br>Stability: ${esc(m.stability.join(', ') || '—')} · Side effects: ${esc(m.sideEffects.join(', ') || '—')}</p>
+    <dl class="spec"><dt>Authors</dt><dd>${esc(m.authors.join(', ') || '—')}</dd><dt>Platform</dt><dd>${esc(m.platform || '—')}</dd><dt>Arch</dt><dd>${esc(m.arch || '—')}</dd><dt>Stability</dt><dd>${esc(m.stability.join(', ') || '—')}</dd><dt>Side effects</dt><dd>${esc(m.sideEffects.join(', ') || '—')}</dd></dl>
     <p>References: ${m.references.map(r => r.startsWith('URL-') ? `<a href="${esc(r.slice(4))}" target="_blank" rel="noopener">link</a>` : esc(r)).join(' · ')}</p>
     <p><a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener">Module source on GitHub ↗</a></p>
     <button data-add="${m.id}" data-name="${esc(m.fullname)}">+ Add to engagement plan</button>`;
@@ -101,6 +103,8 @@ $('#next').onclick = () => { page++; search(); };
 $('#closeDrawer').onclick = () => $('#drawer').hidden = true;
 $('#buildPlan').onclick = buildPlan;
 
-$('#resultCount').textContent = 'Loading the full Metasploit catalogue (7.9 MB)…';
-fetch('data/modules.json').then(r => r.json()).then(d => { MODULES = d; stats(); search(); renderPlan(); })
+$('#resultCount').textContent = 'Loading catalogue…';
+function fillYears() { const years = [...new Set(MODULES.map(m => m.year).filter(Boolean))].sort((a, b) => b - a); $('#year').innerHTML = '<option value="">Any year</option>' + years.map(y => `<option>${y}</option>`).join(''); }
+
+fetch('data/modules.json').then(r => r.json()).then(d => { MODULES = d; stats(); fillYears(); search(); renderPlan(); })
   .catch(() => { $('#resultCount').textContent = 'Failed to load module data — check your connection and reload.'; });
