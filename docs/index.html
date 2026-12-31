@@ -1,69 +1,146 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ScopeDesk — Metasploit Module Atlas & Authorised Engagement Planner</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScopeDesk: Metasploit Module Atlas and Authorised Engagement Planner</title>
+<meta name="description" content="ScopeDesk is a searchable Metasploit module atlas and authorised, check-first engagement planner. It plans and documents, it never executes modules. Catalogue date 16 Nov 2026.">
+<link rel="canonical" href="https://satiralabs.github.io/msf-scopedesk/">
 <link rel="icon" type="image/svg+xml" href="logo.svg">
-<meta name="description" content="ScopeDesk — searchable Metasploit module atlas and authorised, check-first engagement planner. Plans and documents; never executes modules.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ScopeDesk">
+<meta property="og:title" content="ScopeDesk: Metasploit Module Atlas and Authorised Engagement Planner">
+<meta property="og:description" content="Search the Metasploit module catalogue dated 16 Nov 2026, build an authorised engagement plan, export a check-first scopedesk.rc and report. ScopeDesk plans and documents, it never executes modules.">
+<meta property="og:url" content="https://satiralabs.github.io/msf-scopedesk/">
+<meta property="og:image" content="https://satiralabs.github.io/msf-scopedesk/logo.svg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ScopeDesk: Metasploit Module Atlas and Authorised Engagement Planner">
+<meta name="twitter:description" content="Search the Metasploit module catalogue dated 16 Nov 2026 and export a check-first authorised engagement plan. ScopeDesk plans and documents, it never executes modules.">
+<meta name="twitter:image" content="https://satiralabs.github.io/msf-scopedesk/logo.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScopeDesk","applicationCategory":"SecurityApplication","operatingSystem":"Any","url":"https://satiralabs.github.io/msf-scopedesk/","codeRepository":"https://github.com/satiralabs/msf-scopedesk","license":"https://github.com/satiralabs/msf-scopedesk/blob/main/LICENSE","description":"Searchable Metasploit module atlas and authorised, check-first engagement planner. Plans and documents, never executes modules. Catalogue date 16 Nov 2026.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<style>:focus-visible{outline:3px solid #7fd4e6;outline-offset:2px}</style>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#q">Skip to module search</a>
+<div class="wrap">
 <header>
-  <div class="brandrow">
-    <div class="brand"><img class="logo" src="logo.svg" alt="ScopeDesk logo" width="36" height="36"> ScopeDesk</div>
-    <a class="ghlink" href="https://github.com/satiralabs/msf-scopedesk" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-  </div>
-  <p class="tag">Every Metasploit module, searchable in seconds — check-first plans for authorised engagements.</p>
-  <div id="stats" class="stats"></div>
+  <a class="brand" href="./" aria-label="ScopeDesk home"><img class="logo" src="logo.svg" alt="" width="36" height="36"><span>Scope<strong>Desk</strong></span></a>
+  <nav aria-label="ScopeDesk links">
+    <a href="https://github.com/satiralabs/msf-scopedesk" target="_blank" rel="noopener noreferrer">GitHub repo, MIT</a>
+    <a href="https://satiralabs.com/">SatiraLabs</a>
+    <a href="#install">Install</a>
+  </nav>
 </header>
-
-<main>
-  <section class="panel">
-    <h2>Find a module</h2>
-    <form id="searchForm">
-      <div class="filters">
-        <input id="q" placeholder="Search name, CVE, author… e.g. eternalblue" autocomplete="off">
-        <select id="type"><option value="">All types</option><option>exploit</option><option>auxiliary</option><option>post</option><option>payload</option><option>encoder</option><option>evasion</option><option>nop</option></select>
-        <button class="primary slim">Search</button>
+<section class="hero">
+  <div>
+    <h1>Put every Metasploit module in your sights.</h1>
+    <p class="lede">Search the catalogue, lock the modules you need into an authorised engagement plan, export a check-first .rc and report. ScopeDesk plans and documents, it never executes modules.</p>
+    <p class="fact">Catalogue date <strong>16 Nov 2026</strong>. <span id="factCount">Counts load from the catalogue on this page.</span> Exploits export as <code>check</code>, never <code>run</code>.</p>
+  </div>
+  <div class="scope" aria-hidden="true"><div class="scope-lens"><div class="scope-ring"></div><span class="scope-count" id="scopeCount">...</span></div><p class="scope-caption"><span class="scope-label">modules in scope</span> <span class="scope-date">catalogue 16 Nov 2026</span></p></div>
+</section>
+<section class="stats-sec" aria-labelledby="statsH">
+  <div class="stats-head"><h2 id="statsH">Catalogue at a glance</h2><p>Catalogue date 16 Nov 2026</p></div>
+  <div id="stats" class="stats"><p class="muted">Loading catalogue counts...</p></div>
+</section>
+<section class="tool" id="find" aria-labelledby="findH">
+  <h2 id="findH">Find a module</h2>
+  <form id="searchForm" role="search">
+    <div class="searchrow">
+      <div class="fld grow"><label for="q">Search by name, path, CVE, author, platform or service</label>
+      <input id="q" type="search" placeholder="Try smb, eternalblue or CVE-2017-0143" autocomplete="off" disabled></div>
+      <div class="fld"><label for="type">Module type</label>
+      <select id="type" disabled><option value="">All types</option><option value="exploit">Exploits</option><option value="auxiliary">Auxiliary and scanners</option><option value="post">Post</option><option value="payload">Payloads</option><option value="encoder">Encoders</option><option value="evasion">Evasion</option><option value="nop">Nop</option></select></div>
+      <button type="submit" class="primary" id="searchBtn" disabled>Search modules</button>
+    </div>
+    <details class="more">
+      <summary>More filters</summary>
+      <div class="adv">
+        <div class="fld"><label for="service">Service</label>
+        <select id="service" disabled><option value="">Any service</option><option>http</option><option>https</option><option value="netbios-ssn">SMB (netbios-ssn)</option><option value="microsoft-ds">SMB (microsoft-ds)</option><option>ftp</option><option>smtp</option><option>postgres</option><option value="ms-sql-s">MSSQL (ms-sql-s)</option><option>telnet</option><option>dns</option><option>winrm</option></select></div>
+        <div class="fld"><label for="platform">Platform</label>
+        <select id="platform" disabled><option value="">Any platform</option><option>Windows</option><option>Linux</option><option>Unix</option><option>PHP</option><option>OSX</option><option>Java</option><option>BSD</option><option>Python</option><option>Solaris</option><option>Android</option></select></div>
+        <div class="fld"><label for="year">Disclosure year</label>
+        <select id="year" disabled><option value="">Any year</option></select></div>
+        <div class="fld"><label for="minRank">Minimum rank</label>
+        <select id="minRank" disabled><option value="">Any rank</option><option value="300">Normal and above</option><option value="400">Good and above</option><option value="500">Great and above</option><option value="600">Excellent only</option></select></div>
+        <div class="fld"><label for="sort">Sort results</label>
+        <select id="sort" disabled><option value="rank">Sort: rank</option><option value="newest">Sort: newest disclosure</option><option value="updated">Sort: recently updated</option><option value="name">Sort: name</option></select></div>
+        <label class="checkrow" for="checkOnly"><input type="checkbox" id="checkOnly" disabled> <span>Safe check() only</span></label>
       </div>
-      <details class="more">
-        <summary>More filters</summary>
-        <div class="filters adv">
-          <select id="service"><option value="">Any service</option><option>http</option><option>https</option><option>smb</option><option>ssh</option><option>ftp</option><option>mysql</option><option>postgres</option><option>rdp</option></select>
-          <select id="platform"><option value="">Any platform</option><option>Windows</option><option>Linux</option><option>Unix</option><option>PHP</option><option>OSX</option><option>Java</option><option>BSD</option><option>Python</option><option>Solaris</option><option>Android</option></select>
-          <select id="year"><option value="">Any year</option></select>
-          <select id="minRank"><option value="">Any rank</option><option value="300">Normal+</option><option value="400">Good+</option><option value="500">Great+</option><option value="600">Excellent</option></select>
-          <select id="sort"><option value="rank">Sort: rank</option><option value="newest">Sort: newest disclosure</option><option value="updated">Sort: recently updated</option><option value="name">Sort: name</option></select>
-          <label class="check"><input type="checkbox" id="checkOnly"> Safe check() only</label>
-        </div>
-      </details>
-    </form>
-    <p id="resultCount" class="muted"></p>
+    </details>
+  </form>
+  <p id="resultCount" class="result-count" aria-live="polite">Loading catalogue...</p>
+  <div id="loadError" class="load-error" role="alert" hidden>
+    <h3>The catalogue did not load.</h3>
+    <p>No results are shown, because showing invented modules would be worse than showing none. Check your connection, then reload the catalogue dated 16 Nov 2026.</p>
+    <button type="button" class="add" id="reloadData">Reload catalogue</button>
+  </div>
+</section>
+<div class="main-grid">
+  <section class="results-sec" aria-labelledby="resultsH">
+    <h2 id="resultsH" class="sr">Search results</h2>
     <div id="results"></div>
-    <div class="pager"><button id="prev">← Prev</button><span id="pageInfo"></span><button id="next">Next →</button></div>
+    <div class="pager"><button type="button" id="prev" disabled aria-label="Previous page">Previous</button><span id="pageInfo">Page 1 of 1</span><button type="button" id="next" disabled aria-label="Next page">Next</button></div>
   </section>
-
-  <aside class="panel plan">
-    <h2>Engagement plan <span id="planCount" class="badge">0</span></h2>
-    <p class="muted small" title="Auxiliary modules run as-is against in-scope hosts. Exploit modules are exported as check only — never run.">Exploits export as <code>check</code>, never <code>run</code>.</p>
-    <div id="planList" class="planlist"><em class="muted">No modules yet.</em></div>
-    <label class="fld"><span>Client / engagement</span><input id="client" placeholder="e.g. Acme Corp — Q3 audit"></label>
-    <label class="fld"><span>In-scope hosts</span><textarea id="hosts" rows="3" placeholder="One per line, or comma separated"></textarea></label>
-    <details class="more"><summary>Notes (optional)</summary><textarea id="notes" rows="2" placeholder="Anything the report should record"></textarea></details>
-    <label class="check"><input type="checkbox" id="authorized"> I own these systems or have written authorisation to test them</label>
-    <button id="buildPlan" class="primary">Build plan</button>
-    <p id="planError" class="error"></p>
+  <aside class="plan" id="plan" aria-labelledby="planH">
+    <div class="plan-head"><h2 id="planH">Engagement plan</h2><span id="planCount" class="badge" aria-live="polite" aria-label="Modules in plan">0</span></div>
+    <p class="muted">Exploits export as <code>check</code>, never <code>run</code>. Auxiliary modules run as-is against in-scope hosts. Your plan is saved in this browser only.</p>
+    <div id="planList" class="planlist"><p class="muted">No modules yet. Add a module from the results and it will sit here until you export.</p></div>
+    <div class="fld"><label for="client">Client or engagement</label>
+    <input id="client" type="text" placeholder="For example Acme Corp Q3 audit" autocomplete="off"></div>
+    <div class="fld"><label for="hosts">In-scope hosts, one per line or comma separated</label>
+    <textarea id="hosts" rows="3" placeholder="192.0.2.10"></textarea></div>
+    <div class="fld"><label for="notes">Notes for the report (optional)</label>
+    <textarea id="notes" rows="2" placeholder="Anything the report should record"></textarea></div>
+    <label class="checkrow auth" for="authorized"><input type="checkbox" id="authorized"> <span>I own these systems or have written authorisation to test them.</span></label>
+    <button type="button" id="buildPlan" class="primary wide">Build plan</button>
+    <p id="planError" class="error" aria-live="polite"></p>
     <div id="planOut" hidden>
-      <h3>Resource script (.rc)</h3>
-      <pre id="rcOut"></pre><button data-dl="rc">Download .rc</button>
-      <h3>Report (.md)</h3>
-      <pre id="reportOut"></pre><button data-dl="md">Download report</button>
+      <h3>Resource script preview</h3>
+      <pre id="rcOut" tabindex="0" aria-label="scopedesk.rc preview"></pre>
+      <button type="button" class="add" data-dl="rc">Download scopedesk.rc</button>
+      <h3>Engagement report preview</h3>
+      <pre id="reportOut" tabindex="0" aria-label="engagement-report.md preview"></pre>
+      <button type="button" class="add" data-dl="md">Download engagement-report.md</button>
     </div>
   </aside>
-</main>
-
-<div id="drawer" hidden><button id="closeDrawer">✕</button><div id="drawerBody"></div></div>
-<footer>Built on <strong>rapid7/metasploit-framework</strong> metadata · ScopeDesk plans and documents — it never executes modules.</footer>
+</div>
+<section class="how" aria-labelledby="howH">
+  <h2 id="howH">Check first, by design</h2>
+  <p>ScopeDesk plans and documents, it never executes modules. Exploits in a plan export as <code>check</code>, never <code>run</code>. Auxiliary modules run as-is against in-scope hosts. Modules with no safe check and non-auxiliary types stay report-only: they are named in the report and left out of the .rc.</p>
+  <p>You confirm authorisation before a plan can build. Run the exported .rc only in your own msfconsole, only against systems you own or have written authorisation to test.</p>
+</section>
+<section class="install" id="install" aria-labelledby="installH">
+  <h2 id="installH">Run it yourself</h2>
+  <p id="editionNote">This is the GitHub Pages edition. Search and planning run in your browser against the catalogue dated 16 Nov 2026, and nothing leaves the browser.</p>
+  <p>MIT licence, no dependencies, Node 20 or newer. Clone the repo, build the catalogue, start the server:</p>
+  <pre tabindex="0" aria-label="Install commands">git clone https://github.com/satiralabs/msf-scopedesk
+cd msf-scopedesk
+node scripts/ingest.mjs
+node server.mjs</pre>
+  <p>Then open http://localhost:4177. Self-host with <code>PORT=4177 node server.mjs</code> behind Caddy or nginx for HTTPS. Run the API test suite with <code>npm test</code>.</p>
+  <p>API: <code>GET /api/stats</code>, <code>GET /api/modules</code> with q, type, service, platform, year, minRank, check, sort, page and limit, <code>GET /api/modules/:id</code>, <code>POST /api/plan</code>. The plan endpoint returns 400 without authorisation confirmation.</p>
+  <p class="linkrow"><a class="repo" href="https://github.com/satiralabs/msf-scopedesk" target="_blank" rel="noopener noreferrer">Read the code on GitHub</a>
+  <a class="repo" href="https://github.com/satiralabs/msf-scopedesk/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence</a>
+  <a class="repo" href="https://satiralabs.com/">More from SatiraLabs</a></p>
+</section>
+<footer>
+  <p>Built on <strong>rapid7/metasploit-framework</strong> metadata. ScopeDesk plans and documents, it never executes modules.</p>
+  <p>Upstream data copyright Rapid7 and contributors, under the Metasploit Framework license. ScopeDesk code MIT, copyright Abenezer (Susan). Catalogue date 16 Nov 2026.</p>
+  <p class="linkrow"><a href="https://github.com/satiralabs/msf-scopedesk" target="_blank" rel="noopener noreferrer">GitHub repo</a>
+  <a href="https://github.com/satiralabs/msf-scopedesk/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT licence</a>
+  <a href="https://satiralabs.com/">SatiraLabs</a></p>
+</footer>
+</div>
+<a id="stickyPlan" class="sticky-plan" href="#plan" hidden><span>Engagement plan, <span id="stickyPlanCount">0</span> modules. Go to plan</span></a>
+<div id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+  <button type="button" id="closeDrawer" aria-label="Close module details">Close</button>
+  <div id="drawerBody"></div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>
