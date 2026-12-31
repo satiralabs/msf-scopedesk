@@ -20,7 +20,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication","name":"ScopeDesk","applicationCategory":"SecurityApplication","operatingSystem":"Any","url":"https://satiralabs.github.io/msf-scopedesk/","codeRepository":"https://github.com/satiralabs/msf-scopedesk","license":"https://github.com/satiralabs/msf-scopedesk/blob/main/LICENSE","description":"Searchable Metasploit module atlas and authorised, check-first engagement planner. Plans and documents, never executes modules. Catalogue date 16 Nov 2026.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
 </script>
-<style>:focus-visible{outline:3px solid #7fd4e6;outline-offset:2px}</style>
+<style>:focus-visible{outline:3px solid #ffb454;outline-offset:3px}</style>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -35,22 +35,17 @@
   </nav>
 </header>
 <section class="hero">
-  <div>
-    <h1>Put every Metasploit module in your sights.</h1>
-    <p class="lede">Search the catalogue, lock the modules you need into an authorised engagement plan, export a check-first .rc and report. ScopeDesk plans and documents, it never executes modules.</p>
-    <p class="fact">Catalogue date <strong>16 Nov 2026</strong>. <span id="factCount">Counts load from the catalogue on this page.</span> Exploits export as <code>check</code>, never <code>run</code>.</p>
-  </div>
+  <p class="kicker">Metasploit module atlas / catalogue 16 Nov 2026 / authorised engagements only</p>
+  <h1>CHECK<br>NEVER<br>RUN.</h1>
+  <p class="lede">Search the Metasploit catalogue as territory. Lock only what the authorised engagement covers into a plan, export a check-first .rc and report. ScopeDesk plans and documents, it never executes modules.</p>
+  <p class="fact">Catalogue date <strong>16 Nov 2026</strong>. <span id="factCount">Counts load from the catalogue on this page.</span> Exploits export as <code>check</code>, never <code>run</code>.</p>
   <div class="scope" aria-hidden="true"><div class="scope-lens"><div class="scope-ring"></div><span class="scope-count" id="scopeCount">...</span></div><p class="scope-caption"><span class="scope-label">modules in scope</span> <span class="scope-date">catalogue 16 Nov 2026</span></p></div>
-</section>
-<section class="stats-sec" aria-labelledby="statsH">
-  <div class="stats-head"><h2 id="statsH">Catalogue at a glance</h2><p>Catalogue date 16 Nov 2026</p></div>
-  <div id="stats" class="stats"><p class="muted">Loading catalogue counts...</p></div>
 </section>
 <section class="tool" id="find" aria-labelledby="findH">
   <h2 id="findH">Find a module</h2>
   <form id="searchForm" role="search">
     <div class="searchrow">
-      <div class="fld grow"><label for="q">Search by name, path, CVE, author, platform or service</label>
+      <div class="fld grow"><label for="q">Search by name, path, CVE or service</label>
       <input id="q" type="search" placeholder="Try smb, eternalblue or CVE-2017-0143" autocomplete="off" disabled></div>
       <div class="fld"><label for="type">Module type</label>
       <select id="type" disabled><option value="">All types</option><option value="exploit">Exploits</option><option value="auxiliary">Auxiliary and scanners</option><option value="post">Post</option><option value="payload">Payloads</option><option value="encoder">Encoders</option><option value="evasion">Evasion</option><option value="nop">Nop</option></select></div>
@@ -79,6 +74,10 @@
     <p>No results are shown, because showing invented modules would be worse than showing none. Check your connection, then reload the catalogue dated 16 Nov 2026.</p>
     <button type="button" class="add" id="reloadData">Reload catalogue</button>
   </div>
+</section>
+<section class="stats-sec" aria-labelledby="statsH">
+  <div class="stats-head"><h2 id="statsH">Catalogue at a glance</h2><p>Catalogue date 16 Nov 2026</p></div>
+  <div id="stats" class="stats"><p class="muted">Loading catalogue counts...</p></div>
 </section>
 <div class="main-grid">
   <section class="results-sec" aria-labelledby="resultsH">
